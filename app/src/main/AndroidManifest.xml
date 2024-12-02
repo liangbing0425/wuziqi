@@ -16,6 +16,19 @@
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen">
 
+        <!-- 启动活动设置为 SplashActivity -->
+        <activity
+            android:name="com.whale.nangua.pumpkingobang.aty.SplashActivity"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:label="南瓜五子棋"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- 其他活动保持不变 -->
         <activity
             android:name="com.whale.nangua.pumpkingobang.aty.RenjiGameAty"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
@@ -31,10 +44,6 @@
             android:name="com.whale.nangua.pumpkingobang.aty.InitAty"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:exported="true" >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
         </activity>
 
         <activity

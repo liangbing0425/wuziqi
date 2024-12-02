@@ -10,6 +10,8 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.Toast;
+import android.net.Uri;
+import android.widget.VideoView;
 
 import com.example.wuziqi.R;
 
