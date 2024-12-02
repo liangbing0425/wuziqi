@@ -6,48 +6,61 @@
               android:layout_height="match_parent">
 
     <LinearLayout
-        android:layout_gravity="center"
         android:layout_width="180dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_centerVertical="true"
-        android:layout_centerHorizontal="true">
+        android:layout_centerInParent="true"
+        android:layout_gravity="center"
+        android:orientation="vertical">
+
         <Button
             android:id="@+id/init_renjibtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/init_btn"
             android:text="人 机 对 战"
             android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="@drawable/init_btn"
-            android:layout_marginBottom="20dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+            android:textStyle="bold" />
+
         <Button
             android:id="@+id/init_renrenbtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/init_btn"
             android:text="人 人 对 战"
             android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="@drawable/init_btn"
-            android:layout_marginBottom="20dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+            android:textStyle="bold" />
+
         <Button
             android:id="@+id/init_lanyabtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/init_btn"
             android:text="蓝 牙 对 战"
             android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="@drawable/init_btn"
-            android:layout_marginBottom="20dp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/init_networkbtn"
             android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+            android:layout_height="50dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/init_btn"
+            android:text="联 机 对 战"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
         <Button
             android:id="@+id/init_rankbtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/init_btn"
             android:text="排 行 榜"
             android:textSize="15sp"
-            android:textStyle="bold"
-            android:background="@drawable/init_btn"
-            android:layout_marginBottom="20dp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"/>
+            android:textStyle="bold" />
 
     </LinearLayout>
 </RelativeLayout>

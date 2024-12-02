@@ -14,14 +14,12 @@ import android.widget.Toast;
 import com.example.wuziqi.R;
 
 
-/**
- * Created by nangua on 2016/6/3.
- */
 public class InitAty extends Activity {
     private Button init_renjibtn;
     private Button init_lanyabtn;
     private Button init_rankbtn;
     private Button init_renrenbtn;
+    private Button init_networkbtn;
     private InitButtonListener initButtonListener;
 
     @Override
@@ -41,12 +39,14 @@ public class InitAty extends Activity {
     private void initView() {
         init_renjibtn = (Button) findViewById(R.id.init_renjibtn);
         init_lanyabtn = (Button) findViewById(R.id.init_lanyabtn);
+        init_networkbtn = (Button) findViewById(R.id.init_networkbtn);
         init_rankbtn = (Button) findViewById(R.id.init_rankbtn);
         init_renrenbtn = (Button) findViewById(R.id.init_renrenbtn);
         initButtonListener = new InitButtonListener();
         init_renjibtn.setOnClickListener(initButtonListener);
         init_lanyabtn.setOnClickListener(initButtonListener);
         init_rankbtn.setOnClickListener(initButtonListener);
+        init_networkbtn.setOnClickListener(initButtonListener);
         init_renrenbtn.setOnClickListener(initButtonListener);
     }
 
@@ -96,6 +96,11 @@ public class InitAty extends Activity {
                 startActivity(i);
             } else if (id == R.id.init_lanyabtn) {
                 i = new Intent(InitAty.this, BlueToothFindOthersAty.class);
+                //设置从右边出现
+                InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
+                startActivity(i);
+            }  else if (id == R.id.init_networkbtn) {
+                i = new Intent(InitAty.this, WifiFindOtherAty.class);
                 //设置从右边出现
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
