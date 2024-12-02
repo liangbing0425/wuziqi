@@ -103,8 +103,16 @@ public class RenjiGobangView extends View {
 
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-        mStartX = w / 2 - GRID_SIZE * GRID_WIDTH / 2;
-        mStartY = h / 2 - GRID_SIZE * GRID_WIDTH / 2;
+        super.onSizeChanged(w, h, oldw, oldh);
+
+        // 动态计算GRID_WIDTH，使棋盘宽度为屏幕宽度的80%
+        float aspectRatio = 0.8f; // 可以根据需要调整这个比例
+        int boardSize = (int) (w * aspectRatio);
+        GRID_WIDTH = boardSize / GRID_SIZE;
+
+        // 计算起始坐标，使棋盘居中显示
+        mStartX = (w - boardSize) / 2;
+        mStartY = (h - boardSize) / 2;
     }
 
     public void setWinListner(RenjiGameAty renjiGameAty) {
@@ -421,7 +429,7 @@ public class RenjiGobangView extends View {
         //canvas.drawColor(Color.YELLOW);
         //先画实木背景
         Paint paintBackground = new Paint();
-        Bitmap bitmap = BitmapFactory.decodeResource(getContext().getResources(), R.drawable.renji_backgournd);
+        Bitmap bitmap = BitmapFactory.decodeResource(getContext().getResources(), R.drawable.renjibackground1);
         canvas.drawBitmap(bitmap, null, new Rect(mStartX, mStartY, mStartX + GRID_WIDTH * GRID_SIZE, mStartY + GRID_WIDTH * GRID_SIZE), paintBackground);
         // 画棋盘
         Paint paintRect = new Paint();
