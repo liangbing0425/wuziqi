@@ -1,5 +1,6 @@
 package com.whale.nangua.pumpkingobang.aty;
 
+import android.Manifest;
 import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -12,6 +13,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -19,6 +21,8 @@ import android.widget.AdapterView;
 import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.Toast;
+
+import androidx.core.app.ActivityCompat;
 
 import com.example.wuziqi.R;
 import com.whale.nangua.pumpkingobang.Config;
@@ -35,6 +39,8 @@ import java.util.Set;
  * Created by we on 2024/11/31.
  */
 public class BlueToothFindOthersAty extends Activity {
+    private Activity selfThis;
+    private Context context;
     //初始化组件
     private ImageButton btn_saomiao;
     private ListView saomiao_lv;
@@ -63,6 +69,8 @@ public class BlueToothFindOthersAty extends Activity {
 
 
     public void onCreate(Bundle savedInstanceState) {
+        selfThis = this;
+        context=this;
         super.onCreate(savedInstanceState);
         setContentView(R.layout.bluetooth_layout);
 
@@ -93,10 +101,23 @@ public class BlueToothFindOthersAty extends Activity {
             //设置手机蓝牙可见性
             openBlueTooth();
         }
+        while (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+            // 如果没有权限，向用户请求权限
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.BLUETOOTH_CONNECT},
+                    1);
+        }
         final String benjiname = bluetoothAdapter.getName();//本机名称
         String benjidizhi = bluetoothAdapter.getAddress();//本机地址
         Log.d("qqqqqq", benjidizhi);
 
+
+        while (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_ADMIN) != PackageManager.PERMISSION_GRANTED) {
+            // 如果没有权限，向用户请求权限
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.BLUETOOTH_ADMIN},
+                    1);
+        }
 
         //开启子线程等待连接
         new Thread(new Runnable() {
@@ -106,7 +127,23 @@ public class BlueToothFindOthersAty extends Activity {
                     //开启服务端
                     //等待客户端接入
                     while (true) {
+                        while (ActivityCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                            // 如果没有权限，申请权限
+                            ActivityCompat.requestPermissions(selfThis,
+                                    new String[]{Manifest.permission.BLUETOOTH_CONNECT},
+                                    1);
+                        }
                         bluetoothServerSocket = bluetoothAdapter.listenUsingInsecureRfcommWithServiceRecord(benjiname, Config.UUID);
+                        boolean isError = true;
+//                        while(isError){
+//                            try{
+//                                fuwuSocket = bluetoothServerSocket.accept();
+//                                isError = true;
+//                            }catch(Error e){
+//                                System.out.println(e);
+//                            }
+//
+//                        }
                         fuwuSocket = bluetoothServerSocket.accept();
                         if (fuwuSocket.isConnected()) {
 
@@ -205,6 +242,12 @@ public class BlueToothFindOthersAty extends Activity {
             //先进行配对
             //如果没有配对
             Log.d("whalea", "开始配对");
+            while (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                // 如果没有权限，申请权限
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.BLUETOOTH_CONNECT},
+                        1);
+            }
             if (device.getBondState() == BluetoothDevice.BOND_NONE) {
                 Method createBondMethod = null;
                 createBondMethod = BluetoothDevice.class
@@ -214,8 +257,19 @@ public class BlueToothFindOthersAty extends Activity {
                 result = (Boolean) createBondMethod.invoke(device);
             }
             //如果已经配对好了
-            else if (device.getBondState() == BluetoothDevice.BOND_BONDED) {
+            else if (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                // 如果没有权限，申请权限
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.BLUETOOTH_CONNECT},
+                        1);
+            }if (device.getBondState() == BluetoothDevice.BOND_BONDED) {
                 //获得客户端Socket
+                while (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                    // 如果没有权限，申请权限
+                    ActivityCompat.requestPermissions(this,
+                            new String[]{Manifest.permission.BLUETOOTH_CONNECT},
+                            1);
+                }
                 kehuduanSocket = device.createRfcommSocketToServiceRecord(Config.UUID);
                 final AlertDialog aDialog = new AlertDialog.Builder(BlueToothFindOthersAty.this).
                         setTitle("发起对战").
@@ -227,6 +281,12 @@ public class BlueToothFindOthersAty extends Activity {
                                     @Override
                                     public void run() {
                                         //先停止扫描，以防止之后的连接被阻塞
+                                        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
+                                            // 如果没有权限，申请权限
+                                            ActivityCompat.requestPermissions((Activity) context,
+                                                    new String[]{Manifest.permission.BLUETOOTH_SCAN},
+                                                    1);
+                                        }
                                         bluetoothAdapter.cancelDiscovery();
                                         try {
                                             //开始连接，发送连接请求
@@ -299,6 +359,12 @@ public class BlueToothFindOthersAty extends Activity {
             //清空列表
             deviceNameAndDresss.clear();
             //获得已配对的蓝牙设备
+            while (ActivityCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                // 如果没有权限，申请权限
+                ActivityCompat.requestPermissions((Activity) context,
+                        new String[]{Manifest.permission.BLUETOOTH_CONNECT},
+                        1);
+            }
             Set<BluetoothDevice> pairedDevices = bluetoothAdapter.getBondedDevices();
             if (pairedDevices.size() > 0) {
                 for (BluetoothDevice device : pairedDevices) {
@@ -325,6 +391,12 @@ public class BlueToothFindOthersAty extends Activity {
         //将一个键值对存放到Intent对象当中,主要用于指定可见状态的持续时间,大于300秒,就认为是300秒
         kejianxingIntent.putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 500);
         //执行请求
+        while (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_ADVERTISE) != PackageManager.PERMISSION_GRANTED) {
+            // 如果没有权限，申请权限
+            ActivityCompat.requestPermissions((Activity) context,
+                    new String[]{Manifest.permission.BLUETOOTH_ADVERTISE},
+                    1);
+        }
         startActivity(kejianxingIntent);
     }
 
@@ -344,6 +416,12 @@ public class BlueToothFindOthersAty extends Activity {
                 //  if (bluetoothDevice.getBondState() != BluetoothDevice.BOND_BONDED) {
                 if (!devices.contains(bluetoothDevice)) {
                     //设备数组获得新的设备信息并更新adapter
+                    while (ActivityCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                        // 如果没有权限，申请权限
+                        ActivityCompat.requestPermissions((Activity) context,
+                                new String[]{Manifest.permission.BLUETOOTH_CONNECT},
+                                1);
+                    }
                     deviceNameAndDresss.add(new Device(bluetoothDevice.getName(), bluetoothDevice.getAddress(),bluetoothDevice.getBondState()));
                     //添加新的设备到设备Arraylist
                     devices.add(bluetoothDevice);
