@@ -1,7 +1,7 @@
 package com.whale.nangua.pumpkingobang.view;
 
 /**
- * Created by nangua on 2016/6/3.
+ * Created by we on 2024/12/3.
  */
 import android.app.AlertDialog;
 import android.content.Context;

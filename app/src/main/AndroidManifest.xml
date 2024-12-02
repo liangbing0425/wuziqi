@@ -12,7 +12,7 @@
     <application
         android:allowBackup="true"
         android:icon="@drawable/icon"
-        android:label="南瓜五子棋"
+        android:label="五子棋"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen">
 

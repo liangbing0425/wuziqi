@@ -1,7 +1,7 @@
 package com.whale.nangua.pumpkingobang.bean;
 
 /**
- * Created by nangua on 2016/5/31.
+ * Created by we on 2024/11/31.
  */
 public class Device {
     private String deviceName;

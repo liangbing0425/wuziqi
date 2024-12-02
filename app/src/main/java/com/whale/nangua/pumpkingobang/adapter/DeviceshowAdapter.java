@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.zip.Inflater;
 
 /**
- * Created by nangua on 2016/5/31.
+ * Created by we on 2024/11/31.
  */
 public class DeviceshowAdapter extends BaseAdapter {
     public ArrayList<Device> getDevices() {

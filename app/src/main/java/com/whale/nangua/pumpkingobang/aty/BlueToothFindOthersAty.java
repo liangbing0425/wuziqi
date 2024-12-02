@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.Set;
 
 /**
- * Created by nangua on 2016/5/31.
+ * Created by we on 2024/11/31.
  */
 public class BlueToothFindOthersAty extends Activity {
     //初始化组件

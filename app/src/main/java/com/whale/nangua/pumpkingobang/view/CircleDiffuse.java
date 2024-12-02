@@ -1,7 +1,7 @@
 package com.whale.nangua.pumpkingobang.view;
 
 /**
- * Created by nangua on 2016/6/4.
+ * Created by we on 2024/12/4.
  */
 import android.content.Context;
 import android.graphics.Canvas;
@@ -12,7 +12,7 @@ import android.view.WindowManager;
 import android.widget.ImageView;
 
 /**
- * Created by nangua on 2016/5/15.
+ * Created by we on 2024/11/15.
  */
 public class CircleDiffuse extends ImageView {
     WindowManager wm = (WindowManager) getContext()

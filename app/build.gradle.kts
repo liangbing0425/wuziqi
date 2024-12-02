@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId = "com.whale.nangua.pumpkingobang"
-        minSdk = 28
+        minSdk = 23
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"

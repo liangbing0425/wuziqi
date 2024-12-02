@@ -14,7 +14,7 @@ import com.whale.nangua.pumpkingobang.utils.DBUtils;
 import java.util.ArrayList;
 
 /**
- * Created by nangua on 2016/6/5.
+ * Created by we on 2024/12/5.
  */
 public class RankAty extends Activity {
     ListView randlv;

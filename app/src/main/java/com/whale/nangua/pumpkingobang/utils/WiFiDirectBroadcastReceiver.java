@@ -16,7 +16,7 @@ import java.net.InetAddress;
 
 /**
  * wifi Direct监听器
- * Created by Dikaros on 2016/5/10.
+ * Created by Dikaros on 2024/11/10.
  */
 public class WiFiDirectBroadcastReceiver extends BroadcastReceiver {
 

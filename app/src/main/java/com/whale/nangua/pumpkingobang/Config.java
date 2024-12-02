@@ -4,7 +4,7 @@ import java.net.InetAddress;
 import java.util.UUID;
 
 /**
- * Created by nangua on 2016/5/31.
+ * Created by we on 2024/11/31.
  */
 public class Config {
     //本机唯一UUID

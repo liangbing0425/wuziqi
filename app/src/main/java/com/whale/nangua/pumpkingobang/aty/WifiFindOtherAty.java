@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created by nangua on 2016/6/5.
+ * Created by we on 2024/12/5.
  */
 public class WifiFindOtherAty extends Activity {
     //wifi设备list
