@@ -74,7 +74,7 @@ public class SplashActivity extends Activity {
                 Intent intent = new Intent(SplashActivity.this, InitAty.class);  // 跳转到 InitAty
                 startActivity(intent);
                 finish();
-            }, 3000);  // 延时 3 秒
+            }, 1000);  // 延时 3 秒
         });
     }
 }
