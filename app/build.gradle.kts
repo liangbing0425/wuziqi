@@ -6,6 +6,7 @@ android {
     namespace = "com.example.wuziqi"
     compileSdk = 34
 
+
     defaultConfig {
         applicationId = "com.whale.nangua.pumpkingobang"
         minSdk = 23

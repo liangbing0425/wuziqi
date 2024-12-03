@@ -86,8 +86,8 @@ public class InitAty extends Activity {
         registered_button.setOnClickListener(initButtonListener);
 
         client =  (tcponline) this.getApplication();
-        if (client.Connect_start()) {
-            //Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
+        if (!server_flag&&client.Connect_start()) {
+            Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
             server_flag = true;
         } else
             Toast.makeText(this, "服务器连接失败", Toast.LENGTH_SHORT).show();
