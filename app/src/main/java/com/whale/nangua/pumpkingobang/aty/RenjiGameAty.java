@@ -46,7 +46,6 @@ public class RenjiGameAty extends Activity implements RenjiGobangView.OnWinListe
     private void initView() {
         showtime = (TextView) findViewById(R.id.showtime);
         gbv = (RenjiGobangView) this.findViewById(R.id.gobangview);
-        textView = (TextView) findViewById(R.id.text);
         renjibeijing = (ImageView) findViewById(R.id.renjibeijingdongtu);
         renjibeijing.setImageResource(R.drawable.renjibackground_animation);
         animationDrawable = (AnimationDrawable) renjibeijing.getDrawable();

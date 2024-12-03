@@ -52,6 +52,11 @@
         </activity>
 
         <activity
+            android:name="com.whale.nangua.pumpkingobang.aty.FuPangAty"
+            android:exported="false">
+        </activity>
+
+        <activity
             android:name="com.whale.nangua.pumpkingobang.aty.InitAty"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:exported="true" >

@@ -7,10 +7,9 @@ import android.widget.TextView;
 
 
 import com.example.wuziqi.R;
+import com.whale.nangua.pumpkingobang.view.FuPangGobang;
 import com.whale.nangua.pumpkingobang.view.RenRenGoBang;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -33,13 +32,8 @@ public class RenRenGameAty extends Activity {
     private void initView() {
         renren_showtime = (TextView) findViewById(R.id.renren_showtime);
         gbv = (RenRenGoBang)findViewById(R.id.renren_gobangview);
-        renren_textView = (TextView) findViewById(R.id.renren_text);
         renren_huiqi = (Button) findViewById(R.id.renren_btn1);
         renren_shuaxin = (Button) findViewById(R.id.renren_btn2);
-        SimpleDateFormat simpleDateFormat = null;
-        simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss:SSS");
-        renren_textView.setText("当前时间：" + simpleDateFormat.format(new Date()));
-        gbv.setTextView(renren_textView);
         gbv.setButtons(renren_huiqi, renren_shuaxin);
         gbv.setShowTimeTextViewTime(jishitime);
         Timer timer = new Timer();
@@ -67,7 +61,7 @@ public class RenRenGameAty extends Activity {
                     if (jishitime[2] == 24) {
                         jishitime[2]=0;
                     }
-                    renren_showtime.setText(String.format("%02d:%02d:%02d",jishitime[2],jishitime[1],jishitime[0]));
+                    renren_showtime.setText("耗时:"+String.format("%02d:%02d:%02d",jishitime[2],jishitime[1],jishitime[0]));
                 }
             });
         }
