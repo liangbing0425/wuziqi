@@ -230,7 +230,7 @@ public class InitAty extends Activity {
             loging_pop.dismiss();
             name_text.setText(str_user);
         } else {
-            if (object.getInteger("error") == 1)
+            if (object.containsKey("error")&&object.get("error").equals("1"))
                 Toast.makeText(this, "登陆失败,用户名不存在", Toast.LENGTH_SHORT).show();
             else
                 Toast.makeText(this, "登录失败,密码错误", Toast.LENGTH_SHORT).show();
