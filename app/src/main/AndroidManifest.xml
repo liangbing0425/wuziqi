@@ -11,15 +11,24 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
-    <application
-        android:allowBackup="true"
-        android:icon="@drawable/icon"
-        android:label="五子棋"
-        android:supportsRtl="true"
-        android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen">
+<!--    <application-->
+<!--        android:allowBackup="true"-->
+<!--        android:icon="@drawable/icon"-->
+<!--        android:label="五子棋"-->
+<!--        android:supportsRtl="true"-->
+<!--        android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen">-->
 
         <!-- 启动活动设置为 SplashActivity -->
+    <application
+        android:name="com.whale.nangua.pumpkingobang.online_game.tcponline"
+        android:allowBackup="true"
+        android:icon="@drawable/icon"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/icon"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
         <activity
             android:name="com.whale.nangua.pumpkingobang.aty.SplashActivity"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
@@ -30,7 +39,6 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-
         <!-- 其他活动保持不变 -->
         <activity
             android:name="com.whale.nangua.pumpkingobang.aty.RenjiGameAty"
@@ -66,7 +74,7 @@
         </activity>
 
         <activity
-            android:name="com.whale.nangua.pumpkingobang.aty.WifiFindOtherAty"
+            android:name="com.whale.nangua.pumpkingobang.online_game.MainActivity4"
             android:exported="false">
         </activity>
 

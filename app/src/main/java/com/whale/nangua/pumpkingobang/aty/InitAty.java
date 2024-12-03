@@ -6,14 +6,23 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 
+import android.util.DisplayMetrics;
+import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.PopupWindow;
+import android.widget.TextView;
 import android.widget.Toast;
 import android.net.Uri;
 import android.widget.VideoView;
 
+import com.alibaba.fastjson.JSONObject;
 import com.example.wuziqi.R;
+import com.whale.nangua.pumpkingobang.online_game.MainActivity4;
+import com.whale.nangua.pumpkingobang.online_game.tcponline;
 
 
 public class InitAty extends Activity {
@@ -23,6 +32,18 @@ public class InitAty extends Activity {
     private Button init_renrenbtn;
     private Button init_networkbtn;
     private InitButtonListener initButtonListener;
+
+    private int width;
+    private int height;
+    private Button login_button, button_confirm, button_cancel, registered_button;
+    private PopupWindow loging_pop;
+    private PopupWindow registered_pop;
+    EditText user;
+    EditText pass;
+    TextView name_text;
+    EditText pass_repeat;
+    tcponline client;
+    boolean server_flag = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +56,10 @@ public class InitAty extends Activity {
             getWindow().addFlags(
                     WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
         }
+        //通过DisplayMetrics来获取界面大小
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        width = dm.widthPixels;
+        height = dm.heightPixels;
         initView();
     }
 
@@ -50,6 +75,22 @@ public class InitAty extends Activity {
         init_rankbtn.setOnClickListener(initButtonListener);
         init_networkbtn.setOnClickListener(initButtonListener);
         init_renrenbtn.setOnClickListener(initButtonListener);
+
+        name_text = (TextView) findViewById(R.id.name_text);
+
+        login_button = (Button) findViewById(R.id.login_button);
+        registered_button = (Button) findViewById(R.id.registered_button);
+
+
+        login_button.setOnClickListener(initButtonListener);
+        registered_button.setOnClickListener(initButtonListener);
+
+        client =  (tcponline) this.getApplication();
+        if (client.Connect_start()) {
+            //Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
+            server_flag = true;
+        } else
+            Toast.makeText(this, "服务器连接失败", Toast.LENGTH_SHORT).show();
     }
 
 
@@ -102,7 +143,11 @@ public class InitAty extends Activity {
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
             }  else if (id == R.id.init_networkbtn) {
-                i = new Intent(InitAty.this, WifiFindOtherAty.class);
+                if (!server_flag) {
+                    server_error();
+                    return;
+                }
+                i = new Intent(InitAty.this, MainActivity4.class);
                 //设置从右边出现
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
@@ -111,6 +156,18 @@ public class InitAty extends Activity {
                 //设置从右边出现
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
+            }else if (id == R.id.login_button) {
+                initPop_login();
+            } else if (id == R.id.registered_button) {
+                initPop_registered();
+            } else if (id == R.id.login_confirm) {
+                login();
+            } else if (id == R.id.registered_confirm) {
+                registered();
+            } else if (id == R.id.login_cancel) {
+                loging_pop.dismiss();
+            } else if (id == R.id.registered_cancel) {
+                registered_pop.dismiss();
             }
         }
     }
@@ -126,4 +183,97 @@ public class InitAty extends Activity {
         }
         lastBackPressed = currentTime;
     }
+
+
+
+
+
+    private void server_error() {
+        final androidx.appcompat.app.AlertDialog.Builder alterDiaglog = new androidx.appcompat.app.AlertDialog.Builder(this);
+        alterDiaglog.setTitle("服务器连接失败");
+        alterDiaglog.setMessage("无法进行联机对战");
+        alterDiaglog.setPositiveButton("确定", null);
+        alterDiaglog.show();
+    }
+
+    private void registered() {
+        String str_login = user.getText().toString();
+        String str_password = pass.getText().toString();
+        String str_password_repeat = pass_repeat.getText().toString();
+        if (!str_password_repeat.equals(str_password))
+            Toast.makeText(this, "两次密码输入错误", Toast.LENGTH_SHORT).show();
+        else {
+            JSONObject object = new JSONObject();
+            object.put("function", "registered");
+            object.put("username", str_login);
+            object.put("password", str_password);
+            object = JSONObject.parseObject(client.Msg_return(object.toString()));
+            if (object.getBoolean("return")) {
+                Toast.makeText(this, "注册成功", Toast.LENGTH_SHORT).show();
+                registered_pop.dismiss();
+            } else {
+                Toast.makeText(this, "注册失败,用户名已存在", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    private void login() {
+        String str_user = user.getText().toString();
+        String str_password = pass.getText().toString();
+        JSONObject object = new JSONObject();
+        object.put("function", "login");
+        object.put("username", str_user);
+        object.put("password", str_password);
+        object = JSONObject.parseObject(client.Msg_return(object.toString()));
+        if (object.getBoolean("return")) {
+            Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();
+            loging_pop.dismiss();
+            name_text.setText(str_user);
+        } else {
+            if (object.getInteger("error") == 1)
+                Toast.makeText(this, "登陆失败,用户名不存在", Toast.LENGTH_SHORT).show();
+            else
+                Toast.makeText(this, "登录失败,密码错误", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void initPop_login() {
+        //绑定xml文件
+        View view = View.inflate(this, R.layout.login, null);
+        //绑定
+        user = (EditText) view.findViewById(R.id.login_useredit);
+        pass = (EditText) view.findViewById(R.id.login_passwardedit);
+
+        button_confirm = (Button) view.findViewById(R.id.login_confirm);
+        button_confirm.setOnClickListener(initButtonListener);
+        button_cancel = (Button) view.findViewById(R.id.login_cancel);
+        button_cancel.setOnClickListener(initButtonListener);
+        loging_pop = new PopupWindow(view, width, height);
+        //获取焦点
+        loging_pop.setFocusable(true);
+        View rootview = LayoutInflater.from(this).inflate(R.layout.init_layout, null);
+        loging_pop.showAsDropDown(rootview, Gravity.CENTER, 0, 0);
+
+    }
+
+    private void initPop_registered() {
+        //绑定xml文件
+        View view = View.inflate(this, R.layout.registered, null);
+        //绑定
+        user = (EditText) view.findViewById(R.id.registered_useredit);
+        pass = (EditText) view.findViewById(R.id.registered_passwardedit);
+        pass_repeat = (EditText) view.findViewById(R.id.registered_passwardedit_repeat);
+
+        button_confirm = (Button) view.findViewById(R.id.registered_confirm);
+        button_confirm.setOnClickListener(initButtonListener);
+        button_cancel = (Button) view.findViewById(R.id.registered_cancel);
+        button_cancel.setOnClickListener(initButtonListener);
+        registered_pop = new PopupWindow(view, width, height);
+        //获取焦点
+        registered_pop.setFocusable(true);
+        View rootview = LayoutInflater.from(this).inflate(R.layout.init_layout, null);
+        registered_pop.showAsDropDown(rootview, Gravity.CENTER, 0, 0);
+
+    }
+
 }

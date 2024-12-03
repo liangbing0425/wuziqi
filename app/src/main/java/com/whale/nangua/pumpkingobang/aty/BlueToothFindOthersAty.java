@@ -101,7 +101,7 @@ public class BlueToothFindOthersAty extends Activity {
             //设置手机蓝牙可见性
             openBlueTooth();
         }
-        while (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+        while (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
             // 如果没有权限，向用户请求权限
             ActivityCompat.requestPermissions(this,
                     new String[]{Manifest.permission.BLUETOOTH_CONNECT},

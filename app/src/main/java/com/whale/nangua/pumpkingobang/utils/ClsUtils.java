@@ -1,8 +1,13 @@
 package com.whale.nangua.pumpkingobang.utils;
 
+import android.Manifest;
+import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.content.pm.PackageManager;
 import android.util.Log;
+
+import androidx.core.app.ActivityCompat;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -120,11 +125,17 @@ public class ClsUtils {
     }
 
 
-    static public boolean pair(String strAddr, String strPsw) {
+    static public boolean pair(String strAddr, String strPsw, Activity activity) {
         boolean result = false;
         BluetoothAdapter bluetoothAdapter = BluetoothAdapter
                 .getDefaultAdapter();
 
+        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
+            // 如果没有权限，申请权限
+            ActivityCompat.requestPermissions(activity,
+                    new String[]{Manifest.permission.BLUETOOTH_SCAN},
+                    1);
+        }
         bluetoothAdapter.cancelDiscovery();
 
         if (!bluetoothAdapter.isEnabled()) {
