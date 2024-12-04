@@ -86,11 +86,11 @@ public class InitAty extends Activity {
         registered_button.setOnClickListener(initButtonListener);
 
         client =  (tcponline) this.getApplication();
-        if (!server_flag&&client.Connect_start()) {
-            Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
-            server_flag = true;
-        } else
-            Toast.makeText(this, "服务器连接失败", Toast.LENGTH_SHORT).show();
+//        if (!server_flag&&client.Connect_start()) {
+//            Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
+//            server_flag = true;
+//        } else
+//            Toast.makeText(this, "服务器连接失败", Toast.LENGTH_SHORT).show();
     }
 
 
@@ -143,10 +143,10 @@ public class InitAty extends Activity {
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
             }  else if (id == R.id.init_networkbtn) {
-                if (!server_flag) {
-                    server_error();
-                    return;
-                }
+//                if (!server_flag) {
+//                    server_error();
+//                    return;
+//                }
                 i = new Intent(InitAty.this, MainActivity4.class);
                 //设置从右边出现
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
@@ -207,7 +207,7 @@ public class InitAty extends Activity {
             object.put("function", "registered");
             object.put("username", str_login);
             object.put("password", str_password);
-            object = JSONObject.parseObject(client.Msg_return(object.toString()));
+            object = JSONObject.parseObject(client.sendAndReceiveMessage(object.toString()));
             if (object.getBoolean("return")) {
                 Toast.makeText(this, "注册成功", Toast.LENGTH_SHORT).show();
                 registered_pop.dismiss();
@@ -224,7 +224,7 @@ public class InitAty extends Activity {
         object.put("function", "login");
         object.put("username", str_user);
         object.put("password", str_password);
-        object = JSONObject.parseObject(client.Msg_return(object.toString()));
+        object = JSONObject.parseObject(client.sendAndReceiveMessage(object.toString()));
         if (object.getBoolean("return")) {
             Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();
             loging_pop.dismiss();

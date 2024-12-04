@@ -59,9 +59,9 @@ public class tcponline extends Application {
      * @param Msg
      * @return
      */
-    public String Msg_return(String Msg) {
+    public String sendAndReceiveMessage(String Msg) {
         StringBuffer getString = new StringBuffer();
-        Msg_return_Thread Msg_Thread = new Msg_return_Thread(Msg, getString);
+        SendAndReceiveMessageThread Msg_Thread = new SendAndReceiveMessageThread(Msg, getString);
         Msg_Thread.start();
         try {
             Msg_Thread.join();
@@ -71,11 +71,11 @@ public class tcponline extends Application {
         return getString.toString();
     }
 
-    public void Msg_send(String Msg) {
-        Msg_send Msg_Thread = new Msg_send(Msg);
+    public void sendMessage(String Msg) {
+        SendMessageThread Msg_Thread = new SendMessageThread(Msg);
         Msg_Thread.start();
         if(return_flag) {
-            Return_Thread return_thread = new Return_Thread();
+            HandleReturnMessageThread return_thread = new HandleReturnMessageThread();
             return_thread.start();
         }
         return_flag=false;
@@ -109,11 +109,11 @@ public class tcponline extends Application {
     /**
      * 消息线程
      */
-    class Msg_return_Thread extends Thread {
+    class SendAndReceiveMessageThread extends Thread {
         private String Msg;
         private StringBuffer getString;
 
-        Msg_return_Thread(String Msg, StringBuffer getstring) {
+        SendAndReceiveMessageThread(String Msg, StringBuffer getstring) {
             this.Msg = Msg;
             this.getString = getstring;
         }
@@ -130,10 +130,10 @@ public class tcponline extends Application {
         }
     }
 
-    class Msg_send extends Thread {
+    class SendMessageThread extends Thread {
         private String Msg;
 
-        Msg_send(String Msg) {
+        SendMessageThread(String Msg) {
             this.Msg = Msg;
         }
 
@@ -144,7 +144,7 @@ public class tcponline extends Application {
         }
     }
 
-    class Return_Thread extends Thread {
+    class HandleReturnMessageThread extends Thread {
         public boolean flag=true;
         @Override
         public void run() {
@@ -162,6 +162,8 @@ public class tcponline extends Application {
                     } else if (function.equals("gameover")) {
                         flag = false;
                         callback.gameover(object);
+                    } else if(function.equals("chat")){
+                        callback.rival_chat(object);
                     }
                 } catch (IOException e) {
                     e.printStackTrace();

@@ -35,12 +35,6 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        while (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_NETWORK_STATE)!= PackageManager.PERMISSION_GRANTED) {
-//            // 如果没有权限，申请权限
-//            ActivityCompat.requestPermissions(this,
-//                    new String[]{android.Manifest.permission.ACCESS_NETWORK_STATE},
-//                    1);
-//        }
         //消除上方框
         supportRequestWindowFeature(Window.FEATURE_NO_TITLE);
         setContentView(R.layout.activity_main4);
@@ -56,8 +50,8 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
                 DisplayMetrics dm = getResources().getDisplayMetrics();
                 width = dm.widthPixels;
                 height = dm.heightPixels;
-                initPop();
-                initserver();
+                //initPop();
+                //initserver();
             }
         });
     }
@@ -65,7 +59,7 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
     private void initserver() {
         JSONObject object = new JSONObject();
         object.put("function", "match");
-        client.Msg_send(object.toString());
+        client.sendMessage(object.toString());
     }
 
     private void initView() {
@@ -83,7 +77,7 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
         //创建等待框
         View view = View.inflate(this, R.layout.ing, null);
         //绑定监听
-        Button cancel = (Button) view.findViewById(R.id.button);
+        Button cancel = (Button) view.findViewById(R.id.cancel_button);
         cancel.setOnClickListener(this);
         matching = new PopupWindow(view, width, height);
         matching.showAsDropDown(gobang, Gravity.CENTER, 0, 0);
@@ -91,7 +85,7 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
 
     @Override
     public void onClick(View v) {
-        if (v.getId() == R.id.button) {
+        if (v.getId() == R.id.cancel_button) {
             startActivity(new Intent(this, InitAty.class));
             finish();
         }
@@ -154,6 +148,16 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
         object.put("x", piece.x);
         object.put("y", piece.y);
         object.put("function", "xiaqi");
-        client.Msg_send(object.toString());
+        client.sendMessage(object.toString());
+    }
+
+    @Override
+    public void self_chat(JSONObject object) {
+        client.sendMessage(object.toString());
+    }
+
+    @Override
+    public void rival_chat(JSONObject object){
+        String message = object.get("message").toString();
     }
 }
