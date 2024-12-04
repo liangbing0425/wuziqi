@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -24,12 +25,12 @@ import com.whale.nangua.pumpkingobang.Network.TCP_Network;
 
 
 public class InitAty extends Activity {
-    private Button init_renjibtn;
-    private Button init_lanyabtn;
-    private Button init_rankbtn;
-    private Button init_renrenbtn;
-    private Button init_networkbtn;
-    private Button init_fupangbtn;
+    private ImageButton init_renjibtn;
+    private ImageButton init_lanyabtn;
+    private ImageButton init_rankbtn;
+    private ImageButton init_renrenbtn;
+    private ImageButton init_networkbtn;
+    private ImageButton init_fupangbtn;
     private InitButtonListener initButtonListener;
 
     private int width;
@@ -65,13 +66,13 @@ public class InitAty extends Activity {
     private void initView() {
         initButtonListener = new InitButtonListener();
 
-        init_renjibtn = (Button) findViewById(R.id.init_renjibtn);
-        init_lanyabtn = (Button) findViewById(R.id.init_lanyabtn);
-        init_networkbtn = (Button) findViewById(R.id.init_networkbtn);
-        init_renrenbtn = (Button) findViewById(R.id.init_renrenbtn);
-        init_fupangbtn= (Button) findViewById(R.id.init_fupangbtn);
-        init_rankbtn = (Button) findViewById(R.id.init_rankbtn);
-        init_renrenbtn = (Button) findViewById(R.id.init_renrenbtn);
+        init_renjibtn = (ImageButton) findViewById(R.id.init_renjibtn);
+        init_lanyabtn = (ImageButton) findViewById(R.id.init_lanyabtn);
+        init_networkbtn = (ImageButton) findViewById(R.id.init_networkbtn);
+        init_renrenbtn = (ImageButton) findViewById(R.id.init_renrenbtn);
+        init_fupangbtn= (ImageButton) findViewById(R.id.init_fupangbtn);
+        init_rankbtn = (ImageButton) findViewById(R.id.init_rankbtn);
+        init_renrenbtn = (ImageButton) findViewById(R.id.init_renrenbtn);
         initButtonListener = new InitButtonListener();
         init_renjibtn.setOnClickListener(initButtonListener);
         init_lanyabtn.setOnClickListener(initButtonListener);
@@ -80,8 +81,6 @@ public class InitAty extends Activity {
         init_renrenbtn.setOnClickListener(initButtonListener);
         init_fupangbtn.setOnClickListener(initButtonListener);
         init_rankbtn.setOnClickListener(initButtonListener);
-
-        name_text = (TextView) findViewById(R.id.name_text);
 
         login_button = (Button) findViewById(R.id.login_button);
         registered_button = (Button) findViewById(R.id.registered_button);

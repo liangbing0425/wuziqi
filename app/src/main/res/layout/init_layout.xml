@@ -1,118 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:background="@drawable/init_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-
-    <LinearLayout
-        android:layout_width="180dp"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:layout_gravity="center"
-        android:orientation="vertical">
-
-        <Button
-            android:id="@+id/init_renjibtn"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/init_btn"
-            android:text="人 机 对 战"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-
-
-        <Button
-            android:id="@+id/init_renrenbtn"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/init_btn"
-            android:text="面 对 面 对 战"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-
-
-        <Button
-            android:id="@+id/init_lanyabtn"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/init_btn"
-            android:text="蓝 牙 对 战"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/init_networkbtn"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/init_btn"
-            android:text="联 机 对 战"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/init_fupangbtn"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/init_btn"
-            android:text="对 战 复 盘"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/init_rankbtn"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/init_btn"
-            android:text="排 行 榜"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/name_text"
+    <Button
+        android:id="@+id/login_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="未登录"
-        android:textColor="@color/black"
-        android:textSize="18dp" />
+        android:text="登录"
+        app:layout_constraintEnd_toStartOf="@id/registered_button"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/registered_button"
         android:layout_width="wrap_content"
-        android:layout_height="38dp"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentBottom="true"
-        android:layout_marginEnd="319dp"
-        android:layout_marginBottom="438dp"
+        android:layout_height="wrap_content"
         android:text="注册"
-        app:layout_constraintEnd_toEndOf="@+id/login_button"
-        app:layout_constraintTop_toBottomOf="@+id/login_button" />
-
-    <Button
-        android:id="@+id/login_button"
-        android:layout_width="wrap_content"
-        android:layout_height="38dp"
-        android:layout_above="@+id/registered_button"
-        android:layout_alignParentEnd="true"
-        android:layout_marginEnd="317dp"
-        android:layout_marginBottom="2dp"
-        android:text="登录"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.95"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.023" />
-</RelativeLayout>
+        app:layout_constraintStart_toStartOf="@id/login_button"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <LinearLayout
+        android:id="@+id/linear_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintWidth_percent="0.7"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/init_renjibtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:src="@drawable/renji_btn"
+            android:adjustViewBounds="true"
+            android:scaleType="fitStart"
+            android:background="@android:color/transparent"/>
+
+        <ImageButton
+            android:id="@+id/init_lanyabtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:src="@drawable/bluetooth_btn"
+            android:adjustViewBounds="true"
+            android:scaleType="fitStart"
+            android:background="@android:color/transparent"/>
+
+        <ImageButton
+            android:id="@+id/init_networkbtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:src="@drawable/test"
+            android:adjustViewBounds="true"
+            android:scaleType="fitStart"
+            android:background="@android:color/transparent"/>
+
+        <ImageButton
+            android:id="@+id/init_rankbtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:src="@drawable/rank_btn"
+            android:adjustViewBounds="true"
+            android:scaleType="fitStart"
+            android:background="@android:color/transparent"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/init_renrenbtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:src="@drawable/renren_btn"
+                android:adjustViewBounds="true"
+                android:scaleType="fitStart"
+                android:background="@android:color/transparent"/>
+
+            <ImageButton
+                android:id="@+id/init_fupangbtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:src="@drawable/fupang_btn"
+                android:adjustViewBounds="true"
+                android:scaleType="fitStart"
+                android:background="@android:color/transparent"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
