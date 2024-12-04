@@ -31,6 +31,7 @@ public class InitAty extends Activity {
     private Button init_rankbtn;
     private Button init_renrenbtn;
     private Button init_networkbtn;
+    private Button init_fupangbtn;
     private InitButtonListener initButtonListener;
 
     private int width;
@@ -64,9 +65,13 @@ public class InitAty extends Activity {
     }
 
     private void initView() {
+        initButtonListener = new InitButtonListener();
+
         init_renjibtn = (Button) findViewById(R.id.init_renjibtn);
         init_lanyabtn = (Button) findViewById(R.id.init_lanyabtn);
         init_networkbtn = (Button) findViewById(R.id.init_networkbtn);
+        init_renrenbtn = (Button) findViewById(R.id.init_renrenbtn);
+        init_fupangbtn= (Button) findViewById(R.id.init_fupangbtn);
         init_rankbtn = (Button) findViewById(R.id.init_rankbtn);
         init_renrenbtn = (Button) findViewById(R.id.init_renrenbtn);
         initButtonListener = new InitButtonListener();
@@ -75,6 +80,8 @@ public class InitAty extends Activity {
         init_rankbtn.setOnClickListener(initButtonListener);
         init_networkbtn.setOnClickListener(initButtonListener);
         init_renrenbtn.setOnClickListener(initButtonListener);
+        init_fupangbtn.setOnClickListener(initButtonListener);
+        init_rankbtn.setOnClickListener(initButtonListener);
 
         name_text = (TextView) findViewById(R.id.name_text);
 
@@ -86,11 +93,11 @@ public class InitAty extends Activity {
         registered_button.setOnClickListener(initButtonListener);
 
         client =  (tcponline) this.getApplication();
-//        if (!server_flag&&client.Connect_start()) {
-//            Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
-//            server_flag = true;
-//        } else
-//            Toast.makeText(this, "服务器连接失败", Toast.LENGTH_SHORT).show();
+        /*if (!server_flag&&client.Connect_start()) {
+            Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
+            server_flag = true;
+        } else
+            Toast.makeText(this, "服务器连接失败", Toast.LENGTH_SHORT).show();*/
     }
 
 
@@ -148,6 +155,11 @@ public class InitAty extends Activity {
 //                    return;
 //                }
                 i = new Intent(InitAty.this, MainActivity4.class);
+                //设置从右边出现
+                InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
+                startActivity(i);
+            }else if (id == R.id.init_fupangbtn) {
+                i = new Intent(InitAty.this, FupangSelectAty.class);
                 //设置从右边出现
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);

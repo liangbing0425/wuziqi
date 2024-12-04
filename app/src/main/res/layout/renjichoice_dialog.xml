@@ -4,9 +4,6 @@
               android:orientation="vertical"
               android:layout_height="180dp" >
 
-
-    <!-- Line 1 -->
-
     <TextView
         android:text="难度选择"
         android:textSize="28sp"
@@ -34,7 +31,7 @@
         android:orientation="vertical">
         <Button
             android:id="@+id/renjichoice_jiandan"
-            android:text="简单模式电脑"
+            android:text="初出茅入"
             android:textSize="25sp"
             android:layout_margin="5dp"
             android:layout_width="match_parent"
@@ -43,7 +40,17 @@
             android:layout_weight="1"/>
         <Button
             android:id="@+id/renjichoice_kunnan"
-            android:text="普通模式电脑"
+            android:text="崭露头角"
+            android:layout_margin="5dp"
+            android:textSize="25sp"
+            android:layout_width="match_parent"
+            android:background="@drawable/renji_button"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <Button
+            android:id="@+id/renjichoice_chaonan"
+            android:text="登峰造极"
             android:layout_margin="5dp"
             android:textSize="25sp"
             android:layout_width="match_parent"

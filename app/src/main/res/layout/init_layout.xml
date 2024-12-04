@@ -24,17 +24,7 @@
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/login_button"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:text="登录"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.95"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.023" />
+
 
         <Button
             android:id="@+id/init_renrenbtn"
@@ -42,18 +32,11 @@
             android:layout_height="50dp"
             android:layout_marginBottom="20dp"
             android:background="@drawable/init_btn"
-            android:text="人 人 对 战"
+            android:text="面 对 面 对 战"
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/registered_button"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginTop="4dp"
-            android:text="注册"
-            app:layout_constraintEnd_toEndOf="@+id/login_button"
-            app:layout_constraintTop_toBottomOf="@+id/login_button" />
+
 
         <Button
             android:id="@+id/init_lanyabtn"
@@ -76,6 +59,16 @@
             android:textStyle="bold" />
 
         <Button
+            android:id="@+id/init_fupangbtn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/init_btn"
+            android:text="对 战 复 盘"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Button
             android:id="@+id/init_rankbtn"
             android:layout_width="match_parent"
             android:layout_height="50dp"
@@ -94,4 +87,32 @@
         android:text="未登录"
         android:textColor="@color/black"
         android:textSize="18dp" />
+
+    <Button
+        android:id="@+id/registered_button"
+        android:layout_width="wrap_content"
+        android:layout_height="38dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="345dp"
+        android:layout_marginBottom="609dp"
+        android:text="注册"
+        app:layout_constraintEnd_toEndOf="@+id/login_button"
+        app:layout_constraintTop_toBottomOf="@+id/login_button" />
+
+    <Button
+        android:id="@+id/login_button"
+        android:layout_width="wrap_content"
+        android:layout_height="38dp"
+        android:layout_above="@+id/registered_button"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="346dp"
+        android:layout_marginBottom="7dp"
+        android:text="登录"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.95"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.023" />
 </RelativeLayout>
