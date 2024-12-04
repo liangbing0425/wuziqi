@@ -1,4 +1,4 @@
-package com.whale.nangua.pumpkingobang.online_game;
+package com.whale.nangua.pumpkingobang.Network;
 
 
 import com.alibaba.fastjson.JSONObject;

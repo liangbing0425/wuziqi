@@ -1,4 +1,4 @@
-package com.whale.nangua.pumpkingobang.online_game;
+package com.whale.nangua.pumpkingobang.Network;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -6,7 +6,6 @@ import android.graphics.Color;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.Button;
 
 import androidx.annotation.Nullable;
 
@@ -16,7 +15,7 @@ import com.whale.nangua.pumpkingobang.ui.checkerboardUI;
 
 import java.util.ArrayList;
 
-public class online_game_ui extends checkerboardUI implements View.OnTouchListener {
+public class NetworkBoard extends checkerboardUI implements View.OnTouchListener {
 
     //触摸标记
     private boolean touch_mark;
@@ -27,7 +26,7 @@ public class online_game_ui extends checkerboardUI implements View.OnTouchListen
     //玩家执子颜色
     private int RivalChessColor;
 
-    public online_game_ui(Context context, @Nullable AttributeSet attrs) {
+    public NetworkBoard(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         //注册触摸监听
         setOnTouchListener(this);

@@ -1,15 +1,17 @@
-package com.whale.nangua.pumpkingobang.online_game;
+package com.whale.nangua.pumpkingobang.Network;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.PopupWindow;
+import android.widget.TextView;
 import android.widget.Toast;
 import com.alibaba.fastjson.JSONObject;
 
@@ -18,27 +20,30 @@ import com.whale.nangua.pumpkingobang.aty.InitAty;
 import com.whale.nangua.pumpkingobang.ui.Piece;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 
 
-public class MainActivity4 extends AppCompatActivity implements View.OnClickListener, rival_CallBack, self_CallBack {
+public class NetworkActivity extends AppCompatActivity implements View.OnClickListener, rival_CallBack, self_CallBack {
     private PopupWindow matching;
-    private online_game_ui gobang;
+    private NetworkBoard gobang;
     private int width;
     private int height;
-    private tcponline client;
+    private TCP_Network client;
     int board[][] = new int[15][15];
     private int SelfChessColor;
     private int RivalChessColor;
+    private Button sendMsgButton;
+    private TextView selfMsg;
+    private TextView rivalMsg;
+    private EditText editText;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         //消除上方框
         supportRequestWindowFeature(Window.FEATURE_NO_TITLE);
-        setContentView(R.layout.activity_main4);
-        client = (tcponline) this.getApplication();
+        setContentView(R.layout.network);
+        client = (TCP_Network) this.getApplication();
         initView();
         //创建一个监听每当视图树发生改变时执行 用于获取整体界面的大小
         gobang.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
@@ -50,8 +55,8 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
                 DisplayMetrics dm = getResources().getDisplayMetrics();
                 width = dm.widthPixels;
                 height = dm.heightPixels;
-                //initPop();
-                //initserver();
+                initPop();
+                initserver();
             }
         });
     }
@@ -63,12 +68,48 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
     }
 
     private void initView() {
-        gobang = (online_game_ui) findViewById(R.id.onlineUI);
+        gobang = (NetworkBoard) findViewById(R.id.onlineUI);
         gobang.setCallback(this);
         //共享棋盘
         gobang.setBoard(board);
         gobang.setTouch_mark(false);
 
+        selfMsg = (TextView) findViewById(R.id.self_msg);
+        rivalMsg = (TextView) findViewById(R.id.rival_msg);
+        editText = (EditText) findViewById(R.id.input_message);
+        sendMsgButton = (Button) findViewById(R.id.sendMessageButton);
+        sendMsgButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String message = editText.getText().toString().trim();
+                if (!message.isEmpty()) {
+                    // 创建一个JSON格式的消息对象
+                    JSONObject jsonObject = new JSONObject();
+                    jsonObject.put("function", "chat");
+                    jsonObject.put("name","self");
+                    jsonObject.put("message", message);
+                    // 有消息时，设置聊天气泡可见，并设置显示的消息内容
+                    selfMsg.setText(message);
+                    selfMsg.setVisibility(View.VISIBLE);
+                    editText.setText("");
+
+                    // 通过Handler的postDelayed方法，延迟5秒后执行隐藏聊天气泡的操作
+                    Handler handler = new Handler();
+                    handler.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            selfMsg.setVisibility(View.INVISIBLE);
+                        }
+                    }, 5000);
+
+                    // 将要发送的消息上传服务器
+                    self_chat(jsonObject);
+                } else {
+                    // 如果消息为空，提示用户输入内容
+                    editText.setError("请输入消息内容");
+                }
+            }
+        });
         client.callback = this;
 
     }
@@ -105,14 +146,14 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    Toast.makeText(MainActivity4.this, "你是先手", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(NetworkActivity.this, "你是先手", Toast.LENGTH_SHORT).show();
                 }
             });
         } else {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    Toast.makeText(MainActivity4.this, "你是后手", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(NetworkActivity.this, "你是后手", Toast.LENGTH_SHORT).show();
                 }
             });
         }
@@ -159,5 +200,21 @@ public class MainActivity4 extends AppCompatActivity implements View.OnClickList
     @Override
     public void rival_chat(JSONObject object){
         String message = object.get("message").toString();
+        final String finalMessage = message;
+        runOnUiThread(() -> {
+            // 有消息时，设置聊天气泡可见，并设置显示的消息内容
+            rivalMsg.setText(finalMessage);
+            rivalMsg.setVisibility(View.VISIBLE);
+
+            Handler handler = new Handler();
+            // 通过Handler的postDelayed方法，延迟5秒后执行隐藏聊天气泡的操作
+            handler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    rivalMsg.setVisibility(View.INVISIBLE);
+                }
+            }, 5000);
+        });
+
     }
 }

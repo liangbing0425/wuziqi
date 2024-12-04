@@ -1,4 +1,4 @@
-package com.whale.nangua.pumpkingobang.online_game;
+package com.whale.nangua.pumpkingobang.Network;
 
 import android.app.Application;
 import android.os.Looper;
@@ -12,15 +12,16 @@ import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.net.Socket;
 
-public class tcponline extends Application {
+public class TCP_Network extends Application {
     private Socket socket;
-    private String url = "192.168.154.165";
+    private String url = "192.168.20.165";
     private int port = 8885;
     private BufferedReader bufferedReader;
     private PrintStream printStream;
     boolean flag = false;
     public rival_CallBack callback;
     private boolean return_flag=true;
+
     /**
      * 打开套接字 并且启动in线程
      *
@@ -163,6 +164,7 @@ public class tcponline extends Application {
                         flag = false;
                         callback.gameover(object);
                     } else if(function.equals("chat")){
+                        //((NetworkActivity) getApplicationContext()).runOnUiThread(() -> callback.rival_chat(object));
                         callback.rival_chat(object);
                     }
                 } catch (IOException e) {

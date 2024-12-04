@@ -31,7 +31,7 @@
             android:singleLine="true"
             android:marqueeRepeatLimit="marquee_forever"
             android:ellipsize="marquee"
-            android:scrollHorizontally="true"
+            android:scrollHorizontally="true"f
             android:focusableInTouchMode="true"
             android:focusable="true"
             />-->

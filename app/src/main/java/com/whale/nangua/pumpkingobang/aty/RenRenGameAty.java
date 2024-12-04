@@ -31,7 +31,7 @@ public class RenRenGameAty extends Activity {
 
     private void initView() {
         renren_showtime = (TextView) findViewById(R.id.renren_showtime);
-        gbv = (RenRenGoBang)findViewById(R.id.renren_gobangview);
+        //gbv = (RenRenGoBang)findViewById(R.id.renren_gobangview);
         renren_huiqi = (Button) findViewById(R.id.renren_btn1);
         renren_shuaxin = (Button) findViewById(R.id.renren_btn2);
         gbv.setButtons(renren_huiqi, renren_shuaxin);

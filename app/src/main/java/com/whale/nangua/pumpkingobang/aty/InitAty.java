@@ -16,13 +16,11 @@ import android.widget.EditText;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.net.Uri;
-import android.widget.VideoView;
 
 import com.alibaba.fastjson.JSONObject;
 import com.example.wuziqi.R;
-import com.whale.nangua.pumpkingobang.online_game.MainActivity4;
-import com.whale.nangua.pumpkingobang.online_game.tcponline;
+import com.whale.nangua.pumpkingobang.Network.NetworkActivity;
+import com.whale.nangua.pumpkingobang.Network.TCP_Network;
 
 
 public class InitAty extends Activity {
@@ -43,7 +41,7 @@ public class InitAty extends Activity {
     EditText pass;
     TextView name_text;
     EditText pass_repeat;
-    tcponline client;
+    TCP_Network client;
     boolean server_flag = false;
 
     @Override
@@ -92,12 +90,8 @@ public class InitAty extends Activity {
         login_button.setOnClickListener(initButtonListener);
         registered_button.setOnClickListener(initButtonListener);
 
-        client =  (tcponline) this.getApplication();
-        /*if (!server_flag&&client.Connect_start()) {
-            Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
-            server_flag = true;
-        } else
-            Toast.makeText(this, "服务器连接失败", Toast.LENGTH_SHORT).show();*/
+        client =  (TCP_Network) this.getApplication();
+
     }
 
 
@@ -150,11 +144,11 @@ public class InitAty extends Activity {
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
             }  else if (id == R.id.init_networkbtn) {
-//                if (!server_flag) {
-//                    server_error();
-//                    return;
-//                }
-                i = new Intent(InitAty.this, MainActivity4.class);
+                if (!server_flag) {
+                    server_error();
+                    return;
+                }
+                i = new Intent(InitAty.this, NetworkActivity.class);
                 //设置从右边出现
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
@@ -230,6 +224,14 @@ public class InitAty extends Activity {
     }
 
     private void login() {
+        if (!server_flag&&client.Connect_start()) {
+            Toast.makeText(this, "服务器连接成功", Toast.LENGTH_SHORT).show();
+            server_flag = true;
+        } else{
+            Toast.makeText(this, "服务器连接失败", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String str_user = user.getText().toString();
         String str_password = pass.getText().toString();
         JSONObject object = new JSONObject();

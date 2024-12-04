@@ -29,7 +29,7 @@
             />
     </LinearLayout>
 
-    <com.whale.nangua.pumpkingobang.view.FuPangGoBang
+    <com.whale.nangua.pumpkingobang.view.RenRenGoBang
         android:id="@+id/renren_gobangview"
         tileSize="24"
         android:layout_width="fill_parent"
