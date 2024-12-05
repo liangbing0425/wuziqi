@@ -39,8 +39,6 @@ public class RenRenGoBang extends View {
     private final int BLACK = 1;
     private final int WHITE = 2;
 
-
-    //private TextView mStatusTextView; //  根据游戏状态设置显示的文字
     private TextView mStatusTextView; //  根据游戏状态设置显示的文字
 
     private Bitmap btm1;

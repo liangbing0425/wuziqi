@@ -34,6 +34,7 @@
         tileSize="24"
         android:layout_width="fill_parent"
         android:layout_height="fill_parent"
+        android:contentDescription="双人对弈"
         />
 
     <LinearLayout

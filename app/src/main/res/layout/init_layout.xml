@@ -19,7 +19,6 @@
         android:layout_height="wrap_content"
         android:text="注册"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="@id/login_button"
         app:layout_constraintEnd_toEndOf="parent"/>
 
     <LinearLayout
@@ -32,6 +31,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/init_networkbtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:src="@drawable/network_btn"
+            android:adjustViewBounds="true"
+            android:scaleType="fitStart"
+            android:background="@android:color/transparent"/>
 
         <ImageButton
             android:id="@+id/init_renjibtn"
@@ -49,16 +58,6 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
             android:src="@drawable/bluetooth_btn"
-            android:adjustViewBounds="true"
-            android:scaleType="fitStart"
-            android:background="@android:color/transparent"/>
-
-        <ImageButton
-            android:id="@+id/init_networkbtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:src="@drawable/test"
             android:adjustViewBounds="true"
             android:scaleType="fitStart"
             android:background="@android:color/transparent"/>
