@@ -54,13 +54,10 @@ public class BlueToothGameAty extends Activity implements BlueToothGoBangView.Bl
     private void initView() {
         showtime = (TextView) findViewById(R.id.bluetooth_showtime);
         gbv = (BlueToothGoBangView) this.findViewById(R.id.bluetooth_gobangview);
-        textView = (TextView) findViewById(R.id.bluetooth_text);
         huiqi = (Button) findViewById(R.id.bluetooth_btn1);
         shuaxin = (Button) findViewById(R.id.bluetooth_btn2);
         SimpleDateFormat simpleDateFormat = null;
         simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss:SSS");
-        textView.setText("当前时间：" + simpleDateFormat.format(new Date()));
-        gbv.setTextView(textView);
         gbv.setButtons(huiqi, shuaxin);
         gbv.setShowTimeTextViewTime(jishitime);
         gbv.setActionCallbak(this);

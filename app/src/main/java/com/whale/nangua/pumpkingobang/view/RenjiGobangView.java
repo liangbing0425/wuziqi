@@ -429,7 +429,7 @@ public class RenjiGobangView extends View {
         //canvas.drawColor(Color.YELLOW);
         //先画实木背景
         Paint paintBackground = new Paint();
-        Bitmap bitmap = BitmapFactory.decodeResource(getContext().getResources(), R.drawable.renjibackground1);
+        Bitmap bitmap = BitmapFactory.decodeResource(getContext().getResources(), R.drawable.renji_qipang);
         canvas.drawBitmap(bitmap, null, new Rect(mStartX, mStartY, mStartX + GRID_WIDTH * GRID_SIZE, mStartY + GRID_WIDTH * GRID_SIZE), paintBackground);
         // 画棋盘
         Paint paintRect = new Paint();

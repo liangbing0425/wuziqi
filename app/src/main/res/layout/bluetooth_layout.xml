@@ -4,20 +4,17 @@
              android:background="@drawable/bluetoothchoice_background"
              android:layout_height="match_parent">
 
-    <com.whale.nangua.pumpkingobang.view.CircleDiffuse
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="10dp">
-        <ImageButton
+        <TextView
             android:id="@+id/saomiao_btn"
-            android:layout_width="80dp"
+            android:layout_width="match_parent"
             android:layout_height="80dp"
-            android:background="@drawable/bluetoothsaomiaobtn"
-            android:text="扫描周围的蓝牙玩家"/>　
+            android:text="周围蓝牙玩家"/>　
 
         <LinearLayout
             android:layout_width="match_parent"

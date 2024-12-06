@@ -2,6 +2,7 @@ package com.whale.nangua.pumpkingobang.aty;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
@@ -35,6 +36,7 @@ public class InitAty extends Activity {
 
     private int width;
     private int height;
+    private ImageButton avatarButton;
     private Button login_button, button_confirm, button_cancel, registered_button;
     private PopupWindow loging_pop;
     private PopupWindow registered_pop;
@@ -61,6 +63,27 @@ public class InitAty extends Activity {
         width = dm.widthPixels;
         height = dm.heightPixels;
         initView();
+
+        avatarButton = (ImageButton)findViewById(R.id.avatar_button);
+        avatarButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // 弹出退出登录提示框
+                new AlertDialog.Builder(InitAty.this)
+                        .setTitle("退出登录")
+                        .setMessage("确定要退出登录吗？")
+                        .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                // 退出登录操作
+                                logout();
+                            }
+                        })
+                        .setNegativeButton("取消", null)
+                        .show();
+            }
+        });
+
     }
 
     private void initView() {
@@ -242,6 +265,12 @@ public class InitAty extends Activity {
             Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();
             loging_pop.dismiss();
             name_text.setText(str_user);
+
+            // 隐藏登录和注册按钮
+            login_button.setVisibility(View.GONE);
+            registered_button.setVisibility(View.GONE);
+            // 显示头像按钮
+            avatarButton.setVisibility(View.VISIBLE);
         } else {
             if (object.containsKey("error")&&object.get("error").equals("1"))
                 Toast.makeText(this, "登陆失败,用户名不存在", Toast.LENGTH_SHORT).show();
@@ -287,6 +316,19 @@ public class InitAty extends Activity {
         View rootview = LayoutInflater.from(this).inflate(R.layout.init_layout, null);
         registered_pop.showAsDropDown(rootview, Gravity.CENTER, 0, 0);
 
+    }
+
+    private void logout() {
+        // 显示登录和注册按钮
+        login_button.setVisibility(View.VISIBLE);
+        registered_button.setVisibility(View.VISIBLE);
+
+        // 隐藏头像按钮
+        avatarButton.setVisibility(View.GONE);
+        /*// 清空用户名等信息，做其他退出清理工作
+        name_text.setText("");
+        user.setText("");
+        pass.setText("");*/
     }
 
 }

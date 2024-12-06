@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="300dp"
               android:orientation="vertical"
-              android:layout_height="180dp" >
+              android:layout_height="250dp" >
 
     <TextView
         android:text="难度选择"
@@ -20,7 +20,6 @@
         android:background="@android:color/darker_gray"></TextView>
 
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -35,7 +34,7 @@
             android:textSize="25sp"
             android:layout_margin="5dp"
             android:layout_width="match_parent"
-            android:background="@drawable/renji_button"
+            android:background="@drawable/lanya_button"
             android:layout_height="0dp"
             android:layout_weight="1"/>
         <Button
@@ -44,7 +43,7 @@
             android:layout_margin="5dp"
             android:textSize="25sp"
             android:layout_width="match_parent"
-            android:background="@drawable/renji_button"
+            android:background="@drawable/lanya_button"
             android:layout_height="0dp"
             android:layout_weight="1"/>
 
@@ -54,7 +53,7 @@
             android:layout_margin="5dp"
             android:textSize="25sp"
             android:layout_width="match_parent"
-            android:background="@drawable/renji_button"
+            android:background="@drawable/lanya_button"
             android:layout_height="0dp"
             android:layout_weight="1"/>
 
