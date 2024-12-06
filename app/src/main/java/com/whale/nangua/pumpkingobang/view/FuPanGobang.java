@@ -9,7 +9,6 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.util.AttributeSet;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -18,11 +17,9 @@ import android.widget.Toast;
 
 import com.example.wuziqi.R;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Stack;
 
-public class FuPangGobang extends View {
+public class FuPanGobang extends View {
     protected static int GRID_SIZE = 14;    //设置为国际标准
     protected static int GRID_WIDTH = 42; // 棋盘格的宽度
     protected static int CHESS_DIAMETER = 37; // 棋的直径
@@ -51,7 +48,7 @@ public class FuPangGobang extends View {
     CharSequence STRING_LOSE = "黑棋赢啦!  ";
     CharSequence STRING_EQUAL = "和棋！  ";
 
-    public FuPangGobang(Context context, AttributeSet attrs) {
+    public FuPanGobang(Context context, AttributeSet attrs) {
         super(context, attrs);
         this.setFocusable(true);
         this.setFocusableInTouchMode(true);
@@ -102,60 +99,6 @@ public class FuPangGobang extends View {
         mStartY = h / 2 - GRID_SIZE * GRID_WIDTH / 2;
     }
 
-    /**
-     * 点下出现棋子
-     * @param event
-     * @return
-     */
-    /*@Override
-    public boolean onTouchEvent(MotionEvent event) {
-        int x;
-        int y;
-        float x0 = GRID_WIDTH - (event.getX() - mStartX) % GRID_WIDTH;
-        float y0 = GRID_WIDTH - (event.getY() - mStartY) % GRID_WIDTH;
-        if (x0 < GRID_WIDTH / 2) {
-            x = (int) ((event.getX() - mStartX) / GRID_WIDTH);
-        } else {
-            x = (int) ((event.getX() - mStartX) / GRID_WIDTH) - 1;
-        }
-        if (y0 < GRID_WIDTH / 2) {
-            y = (int) ((event.getY() - mStartY) / GRID_WIDTH);
-        } else {
-            y = (int) ((event.getY() - mStartY) / GRID_WIDTH) - 1;
-        }
-        if ((x >= 0 && x < GRID_SIZE - 1)
-                && (y >= 0 && y < GRID_SIZE - 1)) {
-            if (mGridArray[x][y] == 0) {
-                if (wbflag == BLACK) {
-                    putChess(x, y, BLACK);
-                    //this.mGridArray[x][y] = 1;
-                    if (checkWin(BLACK)) { //如果是黑棋赢了
-                        mText = STRING_LOSE;
-                        showTextView(mText);
-                    } else if (checkFull()) {//如果棋盘满了
-                        mText = STRING_EQUAL;
-                        showTextView(mText);
-                    }
-                    wbflag = WHITE;
-                } else if (wbflag == WHITE) {
-                    putChess(x, y, WHITE);
-                    //this.mGridArray[x][y] = 2;
-                    if (checkWin(WHITE)) {
-                        mText = STRING_WIN;
-                        showTextView(mText);
-                    } else if (checkFull()) {//如果棋盘满了
-                        mText = STRING_EQUAL;
-                        showTextView(mText);
-                    }
-                    wbflag = BLACK;
-                }
-            }
-        }
-
-        this.invalidate();
-        return true;
-
-    }*/
 
     @Override
     public void onDraw(Canvas canvas) {

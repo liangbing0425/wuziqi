@@ -52,12 +52,12 @@
         </activity>
 
         <activity
-            android:name="com.whale.nangua.pumpkingobang.aty.FupangSelectAty"
+            android:name="com.whale.nangua.pumpkingobang.aty.FupanSelectAty"
             android:exported="false">
         </activity>
 
         <activity
-            android:name="com.whale.nangua.pumpkingobang.aty.FuPangAty"
+            android:name="com.whale.nangua.pumpkingobang.aty.FuPanAty"
             android:exported="false">
         </activity>
 

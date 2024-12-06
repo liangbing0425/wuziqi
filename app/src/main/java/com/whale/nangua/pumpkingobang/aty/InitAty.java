@@ -152,7 +152,7 @@ public class InitAty extends Activity {
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
             }else if (id == R.id.init_fupangbtn) {
-                i = new Intent(InitAty.this, FupangSelectAty.class);
+                i = new Intent(InitAty.this, FupanSelectAty.class);
                 //设置从右边出现
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);

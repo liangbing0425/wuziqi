@@ -13,7 +13,7 @@ import com.example.wuziqi.R;
 
 import java.util.ArrayList;
 
-public class FupangSelectAty extends AppCompatActivity {
+public class FupanSelectAty extends AppCompatActivity {
 
     // ListView和数据源
     private ListView listView;
@@ -22,7 +22,7 @@ public class FupangSelectAty extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.fupang_select);
+        setContentView(R.layout.fupan_select);
 
         listView = findViewById(R.id.fupang_select);
 
@@ -45,7 +45,7 @@ public class FupangSelectAty extends AppCompatActivity {
                 String selectedRecord = recordList.get(position);
 
                 // 启动 FuPangAty，并传递点击的记录
-                Intent intent = new Intent(FupangSelectAty.this, FuPangAty.class);
+                Intent intent = new Intent(FupanSelectAty.this, FuPanAty.class);
                 intent.putExtra("record", selectedRecord);  // 传递数据到FuPangAty
                 startActivity(intent);
             }

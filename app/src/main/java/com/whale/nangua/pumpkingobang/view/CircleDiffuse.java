@@ -14,7 +14,7 @@ import android.widget.ImageView;
 /**
  * Created by we on 2024/11/15.
  */
-public class CircleDiffuse extends ImageView {
+public class CircleDiffuse extends androidx.appcompat.widget.AppCompatImageView {
     WindowManager wm = (WindowManager) getContext()
             .getSystemService(Context.WINDOW_SERVICE);
 

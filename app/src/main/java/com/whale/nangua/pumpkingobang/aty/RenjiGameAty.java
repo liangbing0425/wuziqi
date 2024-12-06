@@ -52,9 +52,9 @@ public class RenjiGameAty extends Activity implements RenjiGobangView.OnWinListe
         animationDrawable.start();
         huiqi = (Button) findViewById(R.id.btn1);
         shuaxin = (Button) findViewById(R.id.btn2);
-        SimpleDateFormat simpleDateFormat = null;
-        simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss:SSS");
-        textView.setText("当前时间：" + simpleDateFormat.format(new Date()));
+//        SimpleDateFormat simpleDateFormat = null;
+//        simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+//        textView.setText("当前时间：" + simpleDateFormat.format(new Date()));
 
         gbv.setTextView(textView);
         gbv.setButtons(huiqi, shuaxin);
