@@ -36,7 +36,7 @@ import java.util.Set;
  */
 public class BlueToothFindOthersAty extends Activity {
     //初始化组件
-    private ImageButton btn_saomiao;
+
     private ListView saomiao_lv;
     //用户ListView显示的储存device名字与地址数组
     private ArrayList<Device> deviceNameAndDresss;
@@ -73,7 +73,7 @@ public class BlueToothFindOthersAty extends Activity {
 
     private void initView() {
         //得到扫描周围蓝牙设备按钮
-        btn_saomiao = (ImageButton) findViewById(R.id.saomiao_btn);
+
         //扫描周围设备的ListView
         saomiao_lv = (ListView) findViewById(R.id.saomiao_lv);
         //设备信息ArrayList
@@ -83,8 +83,7 @@ public class BlueToothFindOthersAty extends Activity {
         //显示蓝牙设备信息的adapter
         deviceshowAdapter = new DeviceshowAdapter(this, deviceNameAndDresss);
         saomiao_lv.setAdapter(deviceshowAdapter);
-        //绑定扫描周围蓝牙设备按钮监听器
-        btn_saomiao.setOnClickListener(new SaoMiaoButtonListener());
+
 
 
         //得到本机蓝牙设备的adapter

@@ -26,18 +26,14 @@ public class FuPanGobang extends View {
     protected static int mStartX;// 棋盘定位的左上角X
     protected static int mStartY;// 棋盘定位的左上角Y
 
-    private static int[][] mGridArray; // 网格
-    private Stack<String> storageArray;
+    public static int[][] mGridArray; // 网格
 
 
-    int wbflag = 1; //该下白棋了=2，该下黑棋了=1. 这里先下黑棋（黑棋以后设置为机器自动下的棋子）
-    int mLevel = 1; //游戏难度
     int mWinFlag = 0;
     private final int BLACK = 1;
     private final int WHITE = 2;
 
 
-    //private TextView mStatusTextView; //  根据游戏状态设置显示的文字
     private TextView mStatusTextView; //  根据游戏状态设置显示的文字
 
     private Bitmap btm1;
@@ -56,14 +52,12 @@ public class FuPanGobang extends View {
         init();
     }
 
-    //按钮监听器
-    MyButtonListener myButtonListener;
+
 
     // 初始化黑白棋的Bitmap
     public void init() {
-        storageArray = new Stack<>();
-        myButtonListener = new MyButtonListener();
-        wbflag = BLACK; //初始为先下黑棋
+
+
         mWinFlag = 0; //清空输赢标志。
         mGridArray = new int[GRID_SIZE - 1][GRID_SIZE - 1];
 
@@ -78,19 +72,6 @@ public class FuPanGobang extends View {
     public void setTextView(TextView tv) {
         mStatusTextView = tv;
         //mStatusTextView.setVisibility(View.INVISIBLE);
-    }
-
-    //悔棋按钮
-    private Button huiqi;
-    //刷新那妞
-    private Button refresh;
-
-    //设置两个按钮
-    public void setButtons(Button huiqi, Button refresh) {
-        this.huiqi = huiqi;
-        this.refresh = refresh;
-        huiqi.setOnClickListener(myButtonListener);
-        refresh.setOnClickListener(myButtonListener);
     }
 
     @Override
@@ -153,9 +134,6 @@ public class FuPanGobang extends View {
 
     public void putChess(int x, int y, int blackwhite) {
         mGridArray[x][y] = blackwhite;
-        String temp = x + ":" + y;
-        storageArray.push(temp);
-
     }
 
     public boolean checkWin(int wbflag) {
@@ -218,39 +196,5 @@ public class FuPanGobang extends View {
         this.showtime = showtime;
     }
 
-    class MyButtonListener implements OnClickListener {
-        @Override
-        public void onClick(View v) {
-            int id = v.getId();//如果是悔棋
-            if (id == R.id.renren_btn1) {
-                if (storageArray.size() == 0) {
-                    Toast.makeText(getContext(), "开局并不能悔棋", Toast.LENGTH_SHORT).show();
-                } else {
-                    if (storageArray.size() == 1) {
-                        storageArray.pop();
-                        mGridArray = new int[GRID_SIZE - 1][GRID_SIZE - 1];
-                        invalidate();
-                    } else {
-                        String temp = storageArray.pop();
-                        String[] temps = temp.split(":");
 
-                        int a = Integer.parseInt(temps[0]);
-                        int b = Integer.parseInt(temps[1]);
-                        mGridArray[a][b] = 0;
-                        invalidate();
-                    }
-                }
-                //如果是刷新
-            } else if (id == R.id.renren_btn2) {
-                setVisibility(View.VISIBLE);
-                mStatusTextView.invalidate();
-                init();
-                invalidate();
-                for (int i = 0; i < showtime.length; i++) {
-                    showtime[i] = 0;
-                }
-                mStatusTextView.setText("复盘模式");
-            }
-        }
-    }
 }

@@ -45,7 +45,7 @@ public class InitAty extends Activity {
     TextView name_text;
     EditText pass_repeat;
     TCP_Network client;
-    boolean server_flag = false;
+    static boolean server_flag = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -175,6 +175,7 @@ public class InitAty extends Activity {
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
                 startActivity(i);
             }else if (id == R.id.init_fupangbtn) {
+
                 i = new Intent(InitAty.this, FupanSelectAty.class);
                 //设置从右边出现
                 InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
@@ -264,7 +265,6 @@ public class InitAty extends Activity {
         if (object.getBoolean("return")) {
             Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();
             loging_pop.dismiss();
-            name_text.setText(str_user);
 
             // 隐藏登录和注册按钮
             login_button.setVisibility(View.GONE);
