@@ -14,7 +14,8 @@ import java.net.Socket;
 
 public class TCP_Network extends Application {
     private Socket socket;
-    private String url = "192.168.194.165";
+    //private String url = "192.168.194.165";
+    private String url = "124.71.108.7";
     private int port = 8885;
     private BufferedReader bufferedReader;
     private PrintStream printStream;

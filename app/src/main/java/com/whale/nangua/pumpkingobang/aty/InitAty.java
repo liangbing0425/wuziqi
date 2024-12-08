@@ -325,10 +325,10 @@ public class InitAty extends Activity {
 
         // 隐藏头像按钮
         avatarButton.setVisibility(View.GONE);
-        /*// 清空用户名等信息，做其他退出清理工作
-        name_text.setText("");
-        user.setText("");
-        pass.setText("");*/
+
+        // 退出socket连接
+        client.Connect_clear();
+        server_flag=false;
     }
 
 }
