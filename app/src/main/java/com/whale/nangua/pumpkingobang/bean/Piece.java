@@ -1,4 +1,4 @@
-package com.whale.nangua.pumpkingobang.ui;
+package com.whale.nangua.pumpkingobang.bean;
 
 /**
  * 存放棋子信息的类

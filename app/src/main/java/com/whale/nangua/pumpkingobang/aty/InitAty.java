@@ -152,6 +152,19 @@ public class InitAty extends Activity {
                                 startActivity(i);
                             }
                         });
+                mydialog.getWindow()
+                        .findViewById(R.id.renjichoice_chaonan)
+                        .setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+
+                                i = new Intent(InitAty.this, RenjiGameAty.class);
+                                //设置从右边出现
+                                InitAty.this.overridePendingTransition(R.anim.initactivity_open, 0);
+                                i.putExtra("flag", 3);
+                                startActivity(i);
+                            }
+                        });
 
 
                 //人人对战

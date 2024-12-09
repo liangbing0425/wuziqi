@@ -56,6 +56,7 @@ public class RenjiGameAty extends Activity implements RenjiGobangView.OnWinListe
 //        simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 //        textView.setText("当前时间：" + simpleDateFormat.format(new Date()));
 
+        textView = findViewById(R.id.text_renji);
         gbv.setTextView(textView);
         gbv.setButtons(huiqi, shuaxin);
         gbv.setShowTimeTextViewTime(jishitime);

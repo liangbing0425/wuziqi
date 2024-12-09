@@ -10,7 +10,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 
-import com.whale.nangua.pumpkingobang.ui.Piece;
+import com.whale.nangua.pumpkingobang.bean.Piece;
 import com.whale.nangua.pumpkingobang.ui.checkerboardUI;
 
 import java.util.ArrayList;

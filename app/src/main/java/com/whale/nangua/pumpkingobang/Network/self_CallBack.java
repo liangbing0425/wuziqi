@@ -2,7 +2,7 @@ package com.whale.nangua.pumpkingobang.Network;
 
 
 import com.alibaba.fastjson.JSONObject;
-import com.whale.nangua.pumpkingobang.ui.Piece;
+import com.whale.nangua.pumpkingobang.bean.Piece;
 
 /**
  * 玩家的回调

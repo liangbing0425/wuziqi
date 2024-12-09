@@ -17,7 +17,7 @@ import com.alibaba.fastjson.JSONObject;
 
 import com.example.wuziqi.R;
 import com.whale.nangua.pumpkingobang.aty.InitAty;
-import com.whale.nangua.pumpkingobang.ui.Piece;
+import com.whale.nangua.pumpkingobang.bean.Piece;
 
 import androidx.appcompat.app.AppCompatActivity;
 
