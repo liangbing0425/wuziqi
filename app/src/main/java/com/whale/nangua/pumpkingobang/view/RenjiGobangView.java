@@ -36,6 +36,8 @@ public class RenjiGobangView extends View {
     protected static int mStartX;// 棋盘定位的左上角X
     protected static int mStartY;// 棋盘定位的左上角Y
 
+    private int comCount = 0;
+    private int playerCount = 0;
     private boolean ready = true;
     private static int[][] mGridArray; // 网格
     private int gBoard[][] = new int[15][15];
@@ -150,10 +152,7 @@ public class RenjiGobangView extends View {
      */
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if(!ready){
-            return true;
-        }
-        ready=false;
+
         int x;
         int y;
         float x0 = GRID_WIDTH - (event.getX() - mStartX) % GRID_WIDTH;
@@ -173,7 +172,13 @@ public class RenjiGobangView extends View {
                 && (y >= 0 && y < GRID_SIZE - 1)) {
             if (mGridArray[x][y] == 0) {
                 if (wbflag == BLACK) {
+
+                    if(!ready){
+                        return true;
+                    }
                     putChess(x, y, BLACK);
+                    playerCount++;
+                    ready=true;
                     //这个时候电脑自动下白棋
                     //根据难度选择对应的电脑智商
                     new ComputerMoveTask(x, y, WHITE).execute();
@@ -235,6 +240,7 @@ public class RenjiGobangView extends View {
             } else {
                 chaonanautomatic(x, y, color);
             }
+            comCount++;
             ready=true;
             return null;
         }
